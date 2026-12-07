@@ -163,7 +163,7 @@ from IRS_Insecticide_Residual.Raw_Data_Implementation.Embedded_Implementation.Sh
 PyTorch-to-Keras weight transfer is method-specific:
 
 ```bash
-python -m IRS_Insecticide_Residual.Raw_Data_Implementation.Embedded_Implementation.Pytorch_to_Keras_Method.Functions.transfer_pytorch_weights \
+python -m IRS_Insecticide_Residual.Raw_Data_Implementation.Embedded_Implementation.Pytorch_to_Keras_Method.Obsoleted.transfer_pytorch_weights \
   --pytorch-weights IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/Pytorch_to_Keras_Method/Results/shared_backbone_final.pth \
   --output IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/Pytorch_to_Keras_Method/Results/shared_backbone.keras \
   --metadata-output IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/Pytorch_to_Keras_Method/Results/shared_backbone_metadata.json \

@@ -1,133 +1,82 @@
-from Functions.Data_Loading_Old import get_subject_info, load_endpoint_dataset
+## imports
+from pathlib import Path
+import sys
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Use the package name so Adam_Wellcome's Functions module cannot be reused by
+# mistake in a shared console. Direct execution also needs the project root.
+if "__file__" in globals():
+    project_dir = str(Path(__file__).resolve().parents[1])
+    if project_dir not in sys.path:
+        sys.path.insert(0, project_dir)
+
+from Endpoint.Functions import (
+    load_endpoint_folder,
+    plot_session_comparison,
+    plot_session_mean_comparison,
+    plot_session_sweeps,
+    print_endpoint_summary,
+)
 
 
-METADATA_COLUMNS = {"label", "source_file", "night", "sensor_number", "subject_number", "sample_time"}
+## load raw JSON data
+DATA_DIR = (
+    Path(r"\\wsl.localhost\Ubuntu\home\shibojing\data\Endpoint_LSTM")
+    if sys.platform == "win32"
+    else Path("/home/shibojing/data/Endpoint_LSTM")
+)
+raw_data = load_endpoint_folder(DATA_DIR)
+print_endpoint_summary(raw_data)
+
+# Structure: raw_data[filename]
+# The key is the full JSON filename, including its .json extension.
+# Each session keeps all metadata and one array of shape [sweeps, points].
 
 
-##
-dataset = load_endpoint_dataset()
-print(dataset.shape)
-print(dataset["label"].value_counts())
+## select a file for inspection
+FILE_NAME = next(iter(raw_data))
+# Or select explicitly:
+# FILE_NAME = "session_P001_2026-11-30_ENDPOINT_v2.1_1.json"
+session = raw_data[FILE_NAME]
 
-subject_metadata, repeated_subject_metadata = get_subject_info(dataset)
-print("Repeated subject numbers:")
-print(repeated_subject_metadata["subject_number"].unique())
+metadata = session["metadata"]
+patient_metadata = metadata["patient"]
+device_metadata = metadata["device"]
+session_conditions = metadata["sessionConditions"]
+measurement_metadata = metadata["measurement"]
 
+measurement_data = session["data"]          # [n_sweeps, pointsPerSweep]
+frequency_hz = session["frequency_hz"]      # [pointsPerSweep], or None
+sweep_indices = session["sweep_indices"]    # original sweep IDs, not row positions
+timestamps = session["timestamps"]          # datetime64 array, one per sweep
+sweep_metadata = session["sweep_metadata"]  # original strings and extra sweep fields
 
-
-##
-def plot_subject_night_samples(
-    dataset,
-    subject_number: int,
-    night: int,
-    sample_times: list[int] | None = None,
-    max_samples: int = 10,
-    ax=None,
-    title: str | None = None,
-    show_legend: bool = True,
-    y_lim: tuple[float, float] | None = (1000, 3500),
-):
-    import matplotlib.pyplot as plt
-    import numpy as np
-
-    subject_night_data = dataset[
-        (dataset["subject_number"] == subject_number) & (dataset["night"] == night)
-    ].sort_values(["source_file", "sample_time"])
-
-    if subject_night_data.empty:
-        raise ValueError(f"No samples found for subject {subject_number} at night {night}")
-
-    if sample_times is not None:
-        subject_night_data = subject_night_data[
-            subject_night_data["sample_time"].isin(sample_times)
-        ]
-    else:
-        subject_night_data = subject_night_data.head(max_samples)
-
-    if subject_night_data.empty:
-        raise ValueError(f"No requested sample times found for subject {subject_number} at night {night}")
-
-    frequency_columns = [column for column in dataset.columns if column not in METADATA_COLUMNS]
-    frequencies = np.array(frequency_columns, dtype=float)
-
-    if ax is None:
-        fig, ax = plt.subplots(figsize=(12, 6))
-    else:
-        fig = ax.figure
-
-    for _, sample in subject_night_data.iterrows():
-        amplitudes = sample[frequency_columns].to_numpy(dtype=float)
-        ax.plot(
-            frequencies,
-            amplitudes,
-            linewidth=1.0,
-            alpha=0.35,
-            label=f"time_point {int(sample['sample_time'])}",
-        )
-
-    ax.set_title(title or f"Subject {subject_number}, Night {night}")
-    ax.set_xlabel("Frequency")
-    ax.set_ylabel("Amplitude")
-    if y_lim is not None:
-        ax.set_ylim(y_lim)
-    if show_legend:
-        ax.legend()
-    fig.tight_layout()
-    return fig, ax
+# Array rows are zero-based; the original sweep numbering is preserved separately.
+first_sweep = measurement_data[0]
+mean_sweep = measurement_data.mean(axis=0)
 
 
-def plot_subject_range_summary(dataset):
-    import matplotlib.pyplot as plt
-
-    plot_config = [
-        {
-            "subject_number": 20,
-            "night": 1,
-            "ranges": [(0, 18), (18, 76), (0, 76)],
-        },
-        {
-            "subject_number": 270,
-            "night": 8,
-            "ranges": [(0, 28), (28, 76), (0, 76)],
-        },
-    ]
-
-    fig, axes = plt.subplots(
-        nrows=2,
-        ncols=3,
-        figsize=(18, 8),
-        sharex=True,
-        sharey=True,
-    )
-
-    for row_idx, config in enumerate(plot_config):
-        subject_night_data = dataset[
-            (dataset["subject_number"] == config["subject_number"])
-            & (dataset["night"] == config["night"])
-        ]
-        label = subject_night_data["label"].iloc[0]
-        for col_idx, sample_range in enumerate(config["ranges"]):
-            start, stop = sample_range
-            ax = axes[row_idx, col_idx]
-            plot_subject_night_samples(
-                dataset,
-                subject_number=config["subject_number"],
-                night=config["night"],
-                sample_times=list(range(start, stop)),
-                ax=ax,
-                title=(
-                    f"Subject {config['subject_number']}, Night {config['night']}\n"
-                    f"{label}, sample_time {start}:{stop}"
-                ),
-                show_legend=False,
-            )
-
-    fig.suptitle("Sample-Time Ranges by Subject and Night", fontsize=14)
-    fig.tight_layout()
-    fig.show()
-    return fig, axes
+## plot selected sweeps interactively (uncomment the calls you want)
+fig, ax = plot_session_sweeps(session, sweep_indices=[1])
+fig, ax = plot_session_sweeps(session, sweep_indices=[1, 10, 20])
+fig, ax = plot_session_sweeps(session, max_sweeps=None)  # all sweeps
+ax.set_ylim(1000, 3500)
+fig.canvas.draw_idle()
 
 
+## compare the first sweep from all loaded patients/sessions
+all_sessions = list(raw_data.values())
+fig, ax = plot_session_comparison(all_sessions, sweep_index=1)
 
-##
-fig, axes = plot_subject_range_summary(dataset)
+
+## compare each session's average curve across all its sweeps
+all_sessions = list(raw_data.values())
+# Average at each frequency point: [sweeps, points] -> [points].
+# Shading shows mean +/- one standard deviation across sweeps at each point.
+fig, ax = plot_session_mean_comparison(all_sessions, show_std=True)
+# fig, ax = plot_session_mean_comparison(all_sessions, show_std=False)  # mean curves only
+
+# Figures stay in memory and are displayed by the plotting functions.
+# To close them when finished: plt.close("all")
