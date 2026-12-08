@@ -1,4 +1,4 @@
-from Functions.Data_Loading_Old import get_subject_info, load_endpoint_dataset
+from Obsoleted.Data_Loading_Old import get_subject_info, load_endpoint_dataset
 
 
 METADATA_COLUMNS = {"label", "source_file", "night", "sensor_number", "subject_number", "sample_time"}

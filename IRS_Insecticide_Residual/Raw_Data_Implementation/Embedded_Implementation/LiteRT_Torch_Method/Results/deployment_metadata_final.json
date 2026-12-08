@@ -1,0 +1,565 @@
+{
+  "model_name": "shared_backbone_2ch",
+  "primary_training_framework": "pytorch",
+  "deployment_model_format": "litert_torch_tflite",
+  "pytorch_checkpoint_path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_final.pth",
+  "tflite_variant_paths": {
+    "float": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_float.tflite",
+    "half_quant_dynamic_wi8_afp32": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_dynamic_wi8_afp32.tflite",
+    "full_quant_static_wi8_ai8": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_static_wi8_ai8.tflite"
+  },
+  "quantize_recipes": [
+    "dynamic_wi8_afp32",
+    "static_wi8_ai8"
+  ],
+  "class_order": [
+    "LOW",
+    "TARGET",
+    "HIGH"
+  ],
+  "label_to_idx": {
+    "LOW": 0,
+    "TARGET": 1,
+    "HIGH": 2
+  },
+  "idx_to_label": {
+    "0": "LOW",
+    "1": "TARGET",
+    "2": "HIGH"
+  },
+  "selected_value_types": [
+    "original",
+    "first_diff_filtered",
+    "second_diff_filtered"
+  ],
+  "signal_segments": [
+    [
+      0,
+      1000
+    ],
+    [
+      1800,
+      3500
+    ]
+  ],
+  "spike_radius": 3,
+  "spike_transform": "sqrt",
+  "spike_method": "fast",
+  "spike_n_sigmas": 3.0,
+  "spike_k": 4.0,
+  "spike_min_threshold": 1000.0,
+  "savgol_window_length": 31,
+  "savgol_polyorder": 3,
+  "savgol_deriv": 0,
+  "savgol_mode": "mirror",
+  "downsample_step": 5,
+  "downsample_offset": 0,
+  "rolling_window_size": 31,
+  "random_seed": 42,
+  "test_size": 0.15,
+  "final_epochs": 60,
+  "epoch_selection": {
+    "source": "user",
+    "final_epochs": 60
+  },
+  "batch_size": 32,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "label_smoothing": 0.3,
+  "use_lr_scheduler": true,
+  "scheduler_factor": 0.7,
+  "scheduler_patience": 5,
+  "scheduler_min_lr": 1e-06,
+  "random_shift_max_points": 5,
+  "random_shift_fill_mode": "wrap",
+  "clip_max_value": null,
+  "torch_test_accuracy": 0.9514824797843666,
+  "float_edge_sample_parity": {
+    "max_abs_diff": 0.0003845691680908203,
+    "mean_abs_diff": 0.0002619624137878418,
+    "p95_abs_diff": 0.0003805935266427696
+  },
+  "tflite_variants": {
+    "float": {
+      "path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_float.tflite",
+      "accuracy": 0.9514824797843666,
+      "accuracy_diff_vs_pytorch": 0.0,
+      "logit_parity": {
+        "max_abs_diff": 0.0017321333289146423,
+        "mean_abs_diff": 0.00032160920090973377,
+        "p95_abs_diff": 0.0008340716594830155
+      },
+      "interpreter_metadata": {
+        "input_shape": [
+          1,
+          3,
+          540
+        ],
+        "input_dtype": "<class 'numpy.float32'>",
+        "input_quantization": [
+          0.0,
+          0.0
+        ],
+        "output_shape": [
+          1,
+          3
+        ],
+        "output_dtype": "<class 'numpy.float32'>",
+        "output_quantization": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "half_quant_dynamic_wi8_afp32": {
+      "path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_dynamic_wi8_afp32.tflite",
+      "accuracy": 0.9487870619946092,
+      "accuracy_diff_vs_pytorch": -0.0026954177897574594,
+      "logit_parity": {
+        "max_abs_diff": 0.06873917579650879,
+        "mean_abs_diff": 0.013408261351287365,
+        "p95_abs_diff": 0.0350208505988121
+      },
+      "interpreter_metadata": {
+        "input_shape": [
+          1,
+          3,
+          540
+        ],
+        "input_dtype": "<class 'numpy.float32'>",
+        "input_quantization": [
+          0.0,
+          0.0
+        ],
+        "output_shape": [
+          1,
+          3
+        ],
+        "output_dtype": "<class 'numpy.float32'>",
+        "output_quantization": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "full_quant_static_wi8_ai8": {
+      "path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_static_wi8_ai8.tflite",
+      "accuracy": 0.9433962264150944,
+      "accuracy_diff_vs_pytorch": -0.008086253369272267,
+      "logit_parity": {
+        "max_abs_diff": 1.8733936548233032,
+        "mean_abs_diff": 0.12503600120544434,
+        "p95_abs_diff": 0.4210554361343384
+      },
+      "interpreter_metadata": {
+        "input_shape": [
+          1,
+          3,
+          540
+        ],
+        "input_dtype": "<class 'numpy.int8'>",
+        "input_quantization": [
+          0.029032696038484573,
+          3.0
+        ],
+        "output_shape": [
+          1,
+          3
+        ],
+        "output_dtype": "<class 'numpy.int8'>",
+        "output_quantization": [
+          0.008840030059218407,
+          -19.0
+        ]
+      }
+    }
+  },
+  "comparison_summary": {
+    "original_pytorch": {
+      "accuracy": 0.9514824797843666,
+      "accuracy_diff_vs_pytorch": 0.0,
+      "path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_final.pth"
+    },
+    "float": {
+      "path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_float.tflite",
+      "accuracy": 0.9514824797843666,
+      "accuracy_diff_vs_pytorch": 0.0,
+      "logit_parity": {
+        "max_abs_diff": 0.0017321333289146423,
+        "mean_abs_diff": 0.00032160920090973377,
+        "p95_abs_diff": 0.0008340716594830155
+      },
+      "interpreter_metadata": {
+        "input_shape": [
+          1,
+          3,
+          540
+        ],
+        "input_dtype": "<class 'numpy.float32'>",
+        "input_quantization": [
+          0.0,
+          0.0
+        ],
+        "output_shape": [
+          1,
+          3
+        ],
+        "output_dtype": "<class 'numpy.float32'>",
+        "output_quantization": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "half_quant_dynamic_wi8_afp32": {
+      "path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_dynamic_wi8_afp32.tflite",
+      "accuracy": 0.9487870619946092,
+      "accuracy_diff_vs_pytorch": -0.0026954177897574594,
+      "logit_parity": {
+        "max_abs_diff": 0.06873917579650879,
+        "mean_abs_diff": 0.013408261351287365,
+        "p95_abs_diff": 0.0350208505988121
+      },
+      "interpreter_metadata": {
+        "input_shape": [
+          1,
+          3,
+          540
+        ],
+        "input_dtype": "<class 'numpy.float32'>",
+        "input_quantization": [
+          0.0,
+          0.0
+        ],
+        "output_shape": [
+          1,
+          3
+        ],
+        "output_dtype": "<class 'numpy.float32'>",
+        "output_quantization": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "full_quant_static_wi8_ai8": {
+      "path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/shared_backbone_litert_static_wi8_ai8.tflite",
+      "accuracy": 0.9433962264150944,
+      "accuracy_diff_vs_pytorch": -0.008086253369272267,
+      "logit_parity": {
+        "max_abs_diff": 1.8733936548233032,
+        "mean_abs_diff": 0.12503600120544434,
+        "p95_abs_diff": 0.4210554361343384
+      },
+      "interpreter_metadata": {
+        "input_shape": [
+          1,
+          3,
+          540
+        ],
+        "input_dtype": "<class 'numpy.int8'>",
+        "input_quantization": [
+          0.029032696038484573,
+          3.0
+        ],
+        "output_shape": [
+          1,
+          3
+        ],
+        "output_dtype": "<class 'numpy.int8'>",
+        "output_quantization": [
+          0.008840030059218407,
+          -19.0
+        ]
+      }
+    }
+  },
+  "train_history": {
+    "train_loss": [
+      1.0202881161983197,
+      0.9185000786414513,
+      0.855263588978694,
+      0.8151011035992549,
+      0.7873782488015982,
+      0.7707189028079693,
+      0.7625593974040105,
+      0.7491085676046518,
+      0.7515964040389428,
+      0.7306620992147006,
+      0.7270113660739018,
+      0.717065889101762,
+      0.7155325110142048,
+      0.710986972772158,
+      0.7146861268923833,
+      0.7133362568341769,
+      0.7067728207661556,
+      0.704971381334158,
+      0.6998577172939594,
+      0.6955548148888808,
+      0.696932406608875,
+      0.6984936191485478,
+      0.6959057257725643,
+      0.691515340254857,
+      0.6882138224748465,
+      0.6902149099570054,
+      0.6871412726549002,
+      0.6878432090465839,
+      0.6830066534189078,
+      0.6829813737135667,
+      0.6814944973358741,
+      0.6825587391853333,
+      0.6813909466450031,
+      0.6812116063558138,
+      0.6781269476963924,
+      0.6784912861310519,
+      0.6750671139130225,
+      0.6770389758623563,
+      0.67415699500304,
+      0.6769047251114478,
+      0.672024430678441,
+      0.6722997885483962,
+      0.6715856240345881,
+      0.6697174429893493,
+      0.673927993957813,
+      0.6704367536764878,
+      0.6703316844426669,
+      0.6698994058829087,
+      0.6655235345547016,
+      0.6688248551808871,
+      0.6677955618271461,
+      0.6696056283437288,
+      0.6705574365762564,
+      0.6655389877466055,
+      0.666187649506789,
+      0.6650393696931692,
+      0.6631342181792625,
+      0.6646148030574505,
+      0.6641943821540246,
+      0.6632697701454162
+    ],
+    "train_acc": [
+      0.5639423076923077,
+      0.7144230769230769,
+      0.7951923076923076,
+      0.8475961538461538,
+      0.8701923076923077,
+      0.8980769230769231,
+      0.9125,
+      0.9221153846153847,
+      0.9298076923076923,
+      0.94375,
+      0.9447115384615384,
+      0.9586538461538462,
+      0.95625,
+      0.9668269230769231,
+      0.9567307692307693,
+      0.9634615384615385,
+      0.9644230769230769,
+      0.96875,
+      0.9769230769230769,
+      0.9769230769230769,
+      0.9754807692307692,
+      0.9778846153846154,
+      0.975,
+      0.9798076923076923,
+      0.9822115384615384,
+      0.98125,
+      0.9865384615384616,
+      0.9855769230769231,
+      0.9865384615384616,
+      0.9841346153846153,
+      0.9899038461538462,
+      0.9884615384615385,
+      0.9870192307692308,
+      0.9889423076923077,
+      0.9889423076923077,
+      0.9870192307692308,
+      0.9889423076923077,
+      0.9923076923076923,
+      0.9918269230769231,
+      0.9899038461538462,
+      0.9947115384615385,
+      0.9923076923076923,
+      0.9947115384615385,
+      0.9966346153846154,
+      0.9918269230769231,
+      0.9927884615384616,
+      0.9956730769230769,
+      0.9923076923076923,
+      0.9980769230769231,
+      0.9942307692307693,
+      0.9947115384615385,
+      0.9947115384615385,
+      0.9942307692307693,
+      0.9956730769230769,
+      0.9980769230769231,
+      0.9961538461538462,
+      0.9985576923076923,
+      0.9961538461538462,
+      0.9966346153846154,
+      0.9975961538461539
+    ],
+    "lr": [
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ]
+  },
+  "removed_zero_sample_indices": [
+    37,
+    71,
+    522,
+    577,
+    692,
+    720,
+    735,
+    740,
+    755,
+    771,
+    811
+  ],
+  "representative_indices_path": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results/representative_indices_final.npy",
+  "representative_count": 128,
+  "pytorch_input_shape": [
+    3,
+    540
+  ],
+  "tflite_input_shape": [
+    1,
+    3,
+    540
+  ],
+  "scaler_mean_shape": [
+    3,
+    540
+  ],
+  "scaler_scale_shape": [
+    3,
+    540
+  ],
+  "config": {
+    "class_order": [
+      "LOW",
+      "TARGET",
+      "HIGH"
+    ],
+    "model_name": "shared_backbone_2ch",
+    "selected_value_types": [
+      "original",
+      "first_diff_filtered",
+      "second_diff_filtered"
+    ],
+    "signal_segments": [
+      [
+        0,
+        1000
+      ],
+      [
+        1800,
+        3500
+      ]
+    ],
+    "spike_radius": 3,
+    "spike_transform": "sqrt",
+    "spike_method": "fast",
+    "spike_n_sigmas": 3.0,
+    "spike_k": 4.0,
+    "spike_min_threshold": 1000.0,
+    "savgol_window_length": 31,
+    "savgol_polyorder": 3,
+    "savgol_deriv": 0,
+    "savgol_mode": "mirror",
+    "downsample_step": 5,
+    "downsample_offset": 0,
+    "rolling_window_size": 31,
+    "random_seed": 42,
+    "test_size": 0.15,
+    "representative_count": 128,
+    "clip_max_value": null,
+    "match_pytorch_flatten": true,
+    "excel_path": "/home/shibojing/data/Practice/Stage3a_all_mixed.xlsx",
+    "output_dir": "/mnt/c/Users/Shibo.Jing/PycharmProjects/IRS_Project/IRS_Insecticide_Residual/Raw_Data_Implementation/Embedded_Implementation/LiteRT_Torch_Method/Results",
+    "final_epochs": 60,
+    "cv_folds_for_epoch_selection": 5,
+    "run_cv_for_epoch_selection": true,
+    "max_cv_epochs": 100,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.3,
+    "patience": 25,
+    "use_lr_scheduler": true,
+    "scheduler_factor": 0.7,
+    "scheduler_patience": 5,
+    "scheduler_min_lr": 1e-06,
+    "random_shift_max_points": 5,
+    "random_shift_fill_mode": "wrap",
+    "device": null,
+    "num_workers": 0,
+    "tensorboard_log_dir": null,
+    "tensorboard_write_every_n": 10,
+    "parity_warning_threshold": 0.0001,
+    "quantize_recipes": [
+      "dynamic_wi8_afp32",
+      "static_wi8_ai8"
+    ],
+    "calibration_threads": 16
+  }
+}
